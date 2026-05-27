@@ -1,103 +1,173 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Book Explorer</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-100 text-gray-800">
-  <header>
-  <nav class="bg-white shadow-md p-4 flex justify-between items-center">
-    
-    <!-- Logo -->
-    <h1 class="text-xl font-bold text-blue-600">Book Explorer</h1>
 
-    <!-- Hamburger button (mobile) -->
-    <button id="menu-btn" class="md:hidden text-3xl">
-      ☰
-    </button>
-    <ul id="menu" class="hidden md:flex gap-6 text-gray-700">
-      <li><a href="#" class="hover:text-blue-500">Home</a></li>
-      <li><a href="#" class="hover:text-blue-500">Books</a></li>
-      <li><a href="#" class="hover:text-blue-500">About</a></li>
-    </ul>
-  </nav>
-</header>
-<section class="text-center py-20 px-6">
-  <h2 class="text-4xl font-bold text-gray-800 mb-4">
-    Discover Your Next Favorite Book 📚
-  </h2>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col">
 
-  <p class="text-gray-600 mb-6">
-    Explore thousands of books from different genres and authors.
-  </p>
+  <!-- NAVBAR -->
+   <header class="bg-gray-800 p-4 fixed top-0 left-0 w-full z-50 shadow-lg">
+  <!-- <header class="bg-gray-800 p-4"> -->
+    <button id="scroll-top" class="hidden fixed bottom-5 right-5 bg-blue-500 p-3 rounded-full">
+  ↑
+</button>
 
-  <button class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700">
-    Start Exploring
-  </button>
-</section>
-<section class="p-6">
-  <h2 class="text-2xl font-bold mb-6 text-gray-800">
-    Featured Books
-  </h2>
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
 
-  <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <!-- LOGO -->
+      <h1 class="text-2xl font-bold text-blue-400">
+        📚 Book Explorer
+      </h1>
 
-    <!-- CARD 1 -->
-    <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition hover:scale-105">
-      <h3 class="text-lg font-bold mb-2">Book Title 1</h3>
-      <p class="text-gray-600 text-sm">Author: John Doe</p>
-      <button class="mt-3 text-blue-600 hover:underline">Read More</button>
-          <button 
-      class="favorite-btn mt-3 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+      <!-- MOBILE BUTTON -->
+      <button
+        id="menu-btn"
+        class="md:hidden text-3xl"
+      >
+        ☰
+      </button>
+
+      <!-- DESKTOP MENU -->
+      <nav class="hidden md:flex gap-6">
+
+        <a
+          href="index.html"
+          class="text-blue-400 font-semibold"
+        >
+          Home
+        </a>
+
+        <a
+          href="favorites.html"
+          class="hover:text-blue-400 transition"
+        >
+          Favorites
+        </a>
+
+        <a
+          href="about.html"
+          class="hover:text-blue-400 transition"
+        >
+          About
+        </a>
+
+      </nav>
+
+    </div>
+
+    <!-- MOBILE MENU -->
+    <nav
+      id="mobile-menu"
+      class="hidden md:hidden flex flex-col gap-4 mt-4 px-4"
     >
-      Add to Favorites
-    </button>
-    </div>
 
-    <!-- CARD 2 -->
-    <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition hover:scale-105">
-      <h3 class="text-lg font-bold mb-2">Book Title 2</h3>
-      <p class="text-gray-600 text-sm">Author: Jane Smith</p>
-      <button class="mt-3 text-blue-600 hover:underline">Read More</button>
-      <button 
-        class="favorite-btn mt-3 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
-        Add to Favorites
+      <a
+        href="index.html"
+        class="text-blue-400 font-semibold"
+      >
+        Home
+      </a>
+
+      <a
+        href="favorites.html"
+        class="hover:text-blue-400"
+      >
+        Favorites
+      </a>
+
+      <a
+        href="about.html"
+        class="hover:text-blue-400"
+      >
+        About
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- HERO -->
+  <section class="text-center py-10 sm:py-16 px-4">
+
+    <h2 class="text-3xl sm:text-5xl font-bold mb-4">
+      Discover Amazing Books 📖
+    </h2>
+
+    <p class="text-gray-400 max-w-2xl mx-auto">
+      Search books and save your favorites.
+    </p>
+
+  </section>
+
+  <!-- SEARCH -->
+  <section class="max-w-4xl mx-auto px-4 mb-10 w-full">
+
+    <div class="flex flex-col sm:flex-row gap-4">
+
+      <input
+        id="search-input"
+        type="text"
+        placeholder="Search books..."
+        class="flex-1 p-3 rounded-lg bg-gray-800 border border-gray-700 outline-none"
+      />
+
+      <button
+        id="search-btn"
+        class="bg-blue-500 px-6 py-3 rounded-lg hover:bg-blue-600 transition"
+      >
+        Search
       </button>
+
     </div>
 
-    <!-- CARD 3 -->
-    <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition hover:scale-105">
-      <h3 class="text-lg font-bold mb-2">Book Title 3</h3>
-      <p class="text-gray-600 text-sm">Author: Alex Brown</p>
-      <button class="mt-3 text-blue-600 hover:underline">Read More</button>
-      <button 
-        class="favorite-btn mt-3 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
-        Add to Favorites
-      </button>
+  </section>
+
+  <!-- MESSAGE -->
+  <div
+    id="message"
+    class="text-center text-gray-400 mb-6"
+  ></div>
+
+  <!-- BOOK GRID -->
+  <section
+    id="books-container"
+    class="max-w-7xl mx-auto px-4 pb-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-full"
+  >
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-800 text-center py-6 mt-auto">
+
+    <div class="max-w-7xl mx-auto px-4">
+
+      <p class="text-gray-400 mb-2">
+        © 2026 Book Explorer
+      </p>
+
+      <p class="text-sm text-gray-500">
+        Built with HTML, Tailwind CSS & JavaScript
+      </p>
+
     </div>
 
-    <!-- CARD 4 -->
-    <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition hover:scale-105">
-      <h3 class="text-lg font-bold mb-2">Book Title 4</h3>
-      <p class="text-gray-600 text-sm">Author: Sarah Lee</p>
-      <button class="mt-3 text-blue-600 hover:underline">Read More</button>
-      <button 
-        class="favorite-btn mt-3 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
-        Add to Favorites
-      </button>
-    </div>
+  </footer>
 
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="bg-white text-center p-4 mt-10 text-gray-500">
-  © 2026 Book Explorer. All rights reserved.
-</footer>
-
-<script type="module" src="js/script.js"></script>
+  <script
+    type="module"
+    src="js/script.js"
+  ></script>
 
 </body>
 </html>
