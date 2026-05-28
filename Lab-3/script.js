@@ -1,5 +1,5 @@
 import { fetchBooks } from "./fetchBooks.js";
-import { addFavorite, getFavorites } from "./favorites.js";
+import {addFavorite, getFavorites,} from "../Lab-2/favorites.js";
 
 const booksContainer = document.getElementById("books-container");
 const searchInput = document.getElementById("search-input");
